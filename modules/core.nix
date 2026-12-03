@@ -51,6 +51,7 @@ in
           s = "status";
           fomo = "fetch origin main && git rebase origin/main";
         };
+        core.sshCommand = "${pkgs.openssh}/bin/ssh";
       };
       enable = true;
       lfs.enable = true;
@@ -80,9 +81,15 @@ in
 
     # misc
     glab
+    gh
     hyperfine
     nmap
     rclone
+
+    # newer than the OS-bundled client (PQ key exchange, ML-DSA keys);
+    # only replaces the client, sshd stays the system one
+    # we need to be bleeding edge bc of ai / quantum advances
+    openssh
   ];
 
   home.file = {
